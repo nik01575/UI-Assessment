@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+
+    /* ── CSS VARIABLES ── */
+    :root {
+      --bg:      #f5f4f0;
+      --surface: #eeede8;
+      --card:    #ffffff;
+      --accent:  #2a2a2a;
+      --green:   #3a7d44;
+      --text:    #1a1a1a;
+      --muted:   #777770;
+      --border:  #d8d6ce;
+      --radius:  10px;
+      --nav-h:   58px;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg);        /* BACKGROUND */
+      color: var(--text);
+    }
+
+    /* ══════════════════════════
+       NAVBAR — position sticky + flex
+    ══════════════════════════ */
+    nav {
+      position: sticky;                   /* POSITION */
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background-color: var(--bg);        /* BACKGROUND */
+      border-bottom: 1px solid var(--border);
+
+      display: flex;                      /* FLEX */
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+    }
+
+    .nav-logo {
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-weight: 800;
+      font-size: 2.1rem;
+      letter-spacing: -0.02em;           /* TEXT */
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;                      /* FLEX */
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;            /* TEXT */
+      text-transform: uppercase;         /* TEXT */
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ══════════════════════════
+       HERO — flex + background + text
+    ══════════════════════════ */
+    .hero {
+      padding: 5rem 2.5rem 4rem;
+      background-color: var(--bg);        /* BACKGROUND */
+      position: relative;                 /* POSITION */
+      border-bottom: 1px solid var(--border);
+
+      display: flex;                      /* FLEX */
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Decorative dot — absolute position */
+    .hero-dot {
+      position: absolute;                 /* POSITION */
+      top: 3.5rem;
+      right: 2.5rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--green);     /* BACKGROUND */
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: var(--surface);  /* BACKGROUND */
+      border: 1px solid var(--border);
+      color: var(--green);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;             /* TEXT */
+      text-transform: uppercase;         /* TEXT */
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .hero h1 {
+      position: relative;
+      left: 100px;
+      text-align: center;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.05;                 /* TEXT */
+      letter-spacing: -0.03em;           /* TEXT */
+      color: var(--text);
+      max-width: 16ch;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      position: relative;
+      left: 330px;
+      color: var(--muted);
+      max-width: 48ch;
+      line-height: 1.7;                  /* TEXT */
+    }
+
+    .hero-cta {
+      margin-left: 440px;
+      display: flex;                      /* FLEX */
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.7rem 1.6rem;
+      border-radius: 5px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      letter-spacing: 0.02em;            /* TEXT */
+    }
+
+    .btn-primary {
+      background-color: var(--text);     /* BACKGROUND */
+      color: var(--bg);
+    }
+
+    .btn-outline {
+      background-color: transparent;     /* BACKGROUND */
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* Scroll hint — absolute position */
+    .scroll-hint {
+      position: absolute;                /* POSITION */
+      bottom: 1.75rem;
+      right: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;           /* TEXT */
+      text-transform: uppercase;        /* TEXT */
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background-color: var(--border);  /* BACKGROUND */
+    }
+
+    /* ══════════════════════════
+       SECTIONS
+    ══════════════════════════ */
+    .section {
+      padding: 4rem 2.5rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;           /* TEXT */
+      text-transform: uppercase;        /* TEXT */
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.15;                /* TEXT */
+      letter-spacing: -0.02em;         /* TEXT */
+      margin-bottom: 2.5rem;
+    }
+
+    /* ══════════════════════════
+       PROJECTS GRID — CSS Grid
+    ══════════════════════════ */
+    .projects-grid {
+      display: grid;                    /* GRID */
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--card);   /* BACKGROUND */
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;              /* POSITION — for badge */
+
+      display: flex;                   /* FLEX */
+      flex-direction: column;
+    }
+
+    .card:hover { border-color: #aaa; }
+
+    /* Card thumbnail — background-image */
+    .card-thumb {
+      width: 100%;
+      height: 180px;
+      background-size: cover;          /* BACKGROUND-SIZE */
+      background-position: center;     /* BACKGROUND-POSITION */
+      background-repeat: no-repeat;    /* BACKGROUND-REPEAT */
+      background-color: var(--surface);
+      position: relative;              /* POSITION */
+    }
+
+    /* Badge — absolute position */
+    .badge {
+      position: absolute;              /* POSITION */
+      top: 10px;
+      right: 10px;
+      background-color: var(--text);   /* BACKGROUND */
+      color: var(--bg);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;         /* TEXT */
+      text-transform: uppercase;      /* TEXT */
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+    }
+
+    .badge.green { background-color: var(--green); }
+
+    .card-body {
+      padding: 1.25rem;
+      display: flex;                   /* FLEX */
+      flex-direction: column;
+      gap: 0.6rem;
+      flex: 1;
+    }
+
+    .card-category {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;          /* TEXT */
+      text-transform: uppercase;      /* TEXT */
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;               /* TEXT */
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;              /* TEXT */
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;        /* TEXT */
+    }
+
+    .card-tags {
+      display: flex;                  /* FLEX */
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      background-color: var(--surface); /* BACKGROUND */
+      border: 1px solid var(--border);
+      color: var(--muted);
+      letter-spacing: 0.03em;         /* TEXT */
+    }
+
+    /* ══════════════════════════
+       SKILLS — Grid
+    ══════════════════════════ */
+    .skills-section {
+      background-color: var(--surface); /* BACKGROUND */
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skills-grid {
+      display: grid;                   /* GRID */
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .skill-pill {
+      background-color: var(--card);  /* BACKGROUND */
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;                  /* FLEX */
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .skill-pill:hover { border-color: #aaa; }
+
+    .skill-icon { font-size: 1.5rem; }
+
+    .skill-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;        /* TEXT */
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ══════════════════════════
+       FOOTER — flex
+    ══════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 2.5rem;
+      background-color: var(--bg);   /* BACKGROUND */
+
+      display: flex;                 /* FLEX */
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;       /* TEXT */
+    }
+
+    .footer-links {
+      display: flex;                 /* FLEX */
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    /* ══════════════════════════
+       RESPONSIVE
+    ══════════════════════════ */
+    @media (max-width: 580px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero, .section { padding-left: 1.25rem; padding-right: 1.25rem; }
+      footer { padding: 1.5rem 1.25rem; }
+      .scroll-hint { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="nav-logo" href="#">Logo</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-dot"></div>
+    <div class="hero-tag">● Available for work</div>
+    <h1>Design.<br/><span>Code.</span><br/>Create.</h1>
+    <p class="hero-sub">
+      I build pixel-perfect interfaces and fast, accessible web experiences.
+      Currently focused on clean layouts, good typography, and solid CSS.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+      <a href="#contact" class="btn btn-outline">Say Hello →</a>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-title">Projects I'm proud of</h2>
+
+    <div class="projects-grid">
+
+      <div class="card">
+        <div class="card-thumb" style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80');">
+          <span class="badge">New</span>
+        </div>
+        <div class="card-body">
+          <span class="card-category">Web App</span>
+          <h3 class="card-title">Dashify — Analytics Dashboard</h3>
+          <p class="card-desc">A real-time analytics dashboard for SaaS products. Built with React and D3.js, featuring dark-mode charts, drag-and-drop widgets, and live WebSocket data streams.</p>
+          <div class="card-tags">
+            <span class="tag">React</span>
+            <span class="tag">D3.js</span>
+            <span class="tag">WebSocket</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb" style="background-image: url('https://images.unsplash.com/photo-1555421689-491a97ff2040?w=600&q=80');">
+          <span class="badge green">Hot</span>
+        </div>
+        <div class="card-body">
+          <span class="card-category">Mobile UI</span>
+          <h3 class="card-title">Bloom — Mindfulness App</h3>
+          <p class="card-desc">An iOS mindfulness app with guided meditation, mood tracking, and personalized daily routines. Designed a calm visual language with clean typography and clear hierarchy.</p>
+          <div class="card-tags">
+            <span class="tag">Figma</span>
+            <span class="tag">SwiftUI</span>
+            <span class="tag">UX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb" style="background-image: url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80');">
+          <span class="badge">Open Source</span>
+        </div>
+        <div class="card-body">
+          <span class="card-category">Design System</span>
+          <h3 class="card-title">Nucleus UI — Component Library</h3>
+          <p class="card-desc">A zero-dependency CSS component library with 40+ accessible components. Features CSS custom properties theming, dark mode, and detailed Storybook documentation.</p>
+          <div class="card-tags">
+            <span class="tag">CSS</span>
+            <span class="tag">Storybook</span>
+            <span class="tag">A11y</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb" style="background-image: url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&q=80');">
+          <span class="badge">Featured</span>
+        </div>
+        <div class="card-body">
+          <span class="card-category">E-commerce</span>
+          <h3 class="card-title">Kart — Minimal Store Builder</h3>
+          <p class="card-desc">A headless e-commerce platform with a clean product grid, smooth cart drawer, and Stripe checkout. Achieved a 98 Lighthouse score across all metrics.</p>
+          <div class="card-tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">Stripe</span>
+            <span class="tag">Headless</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section skills-section" id="skills">
+    <p class="section-label">Toolkit</p>
+    <h2 class="section-title">What I work with</h2>
+    <div class="skills-grid">
+      <div class="skill-pill"><span class="skill-icon">⚡</span><span class="skill-name">HTML / CSS</span></div>
+      <div class="skill-pill"><span class="skill-icon">🟨</span><span class="skill-name">JavaScript</span></div>
+      <div class="skill-pill"><span class="skill-icon">⚛️</span><span class="skill-name">React</span></div>
+      <div class="skill-pill"><span class="skill-icon">▲</span><span class="skill-name">Next.js</span></div>
+      <div class="skill-pill"><span class="skill-icon">🎨</span><span class="skill-name">Figma</span></div>
+      <div class="skill-pill"><span class="skill-icon">🐍</span><span class="skill-name">Python</span></div>
+      <div class="skill-pill"><span class="skill-icon">🗄️</span><span class="skill-name">Node.js</span></div>
+      <div class="skill-pill"><span class="skill-icon">🌀</span><span class="skill-name">Tailwind</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <p class="footer-copy">© 2025 Aryan Dev — Built with HTML & CSS</p>
+    <div class="footer-links">
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Twitter</a>
+      <a href="#">Email</a>
+    </div>
+  </footer>
+
+</body>
+</html>
